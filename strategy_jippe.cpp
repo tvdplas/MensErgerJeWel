@@ -7,7 +7,7 @@ public:
 	};
 
 public:
-	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves, const int diceroll) override {
+	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves, const int diceRoll) override {
 		// 1. Prioritize adding a pawn to the board
 		for (int i = 0; i < moves.size(); i++) {
 			if (moves[i].type == AddToBoard) {
