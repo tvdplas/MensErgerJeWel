@@ -4,6 +4,8 @@
 #include "./strategy_jippe.cpp"
 #include "./strategy_mike.cpp"
 
+bool print = false;
+
 pair<int, int> run(const vector<Strategy*> &strategies) {
     assert(strategies.size() >= 2 && strategies.size() <= 4);
     
@@ -20,13 +22,21 @@ pair<int, int> run(const vector<Strategy*> &strategies) {
         for (Move m : moves) assert(m.executingPlayer == player);
 
 		if (moves.size() != 0) {
-			int moveIndex = strategies[currentStrategyIndex]->getMoveIndex(gameState, moves);
+			int moveIndex = strategies[currentStrategyIndex]->getMoveIndex(gameState, moves, diceRoll);
             assert(moveIndex >= 0 && moveIndex < moves.size());
 			gameState.executeMove(moves[moveIndex]);
 		}
 
 		if (diceRoll != dice_sides) {
 			currentStrategyIndex = (currentStrategyIndex + 1) % gameState.activePlayerCount;
+		}
+
+		if (print) {
+			for (auto i : gameState.boardState) {
+				if (i == -1) cout << "-";
+				else cout << i;
+			}
+			cout << endl;
 		}
 	}
 

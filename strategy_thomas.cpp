@@ -7,7 +7,7 @@ public:
 	};
 
 public:
-	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves) override {
+	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves, const int diceroll) override {
         vector<int> movesToConsider;
         for (int i = 0; i < moves.size(); i++) {
             if (moves[i].type != MoveInBase) {

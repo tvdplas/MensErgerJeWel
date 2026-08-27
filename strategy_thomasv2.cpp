@@ -7,7 +7,7 @@ public:
 	};
 
 public:
-	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves) override {
+	int getMoveIndex(const GameState &gamestate, const vector<Move> &moves, const int diceroll) override {
 		int targetMoveIndex  = -1;
 
 		// Check for pawn that may be entered into base, but is threatened by enemy pawn
@@ -37,7 +37,7 @@ public:
 
 		// Return to the board
 		for (int i = 0; i < moves.size(); i++) {
-			if (moves[i].type == AddToBoard)
+			if (moves[i].type == AddToBoard && moves[i].destroysPawn != activePlayer)
 				return i;
 		}
 

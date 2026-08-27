@@ -78,7 +78,7 @@ public:
 	Player activePlayer;
 	string description = "always-0";
 
-	virtual int getMoveIndex(const GameState &gamestate, const vector<Move> &move) {
+	virtual int getMoveIndex(const GameState &gamestate, const vector<Move> &move, const int diceroll) {
         return -1;
     }
 
@@ -173,7 +173,6 @@ public:
 			if (move.first == -1 && move.second == -1) continue;
 			Player destroyedPlayer = None;
 			if (move.first != -1) destroyedPlayer = boardState[move.first];
-			if (destroyedPlayer == activePlayer) continue;
 
 			normalMoves.eb(
 				move.first != -1 ? MoveOnBoard : ReturnToBase,
@@ -185,6 +184,7 @@ public:
 				-1
 			);
 		}
+		for (auto m : normalMoves) moves.eb(m);
 
 		bool allNormalMovesHitOwnPawn = !normalMoves.empty();
 		for (auto m : normalMoves) allNormalMovesHitOwnPawn &= m.destroysPawn == activePlayer;
