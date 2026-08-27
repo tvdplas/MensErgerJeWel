@@ -49,7 +49,7 @@ const bool outputToCsv = false;
 const string csvSeparator = ",";
 
 signed main() {
-    vector<Strategy*> strats = {new MikeStrategy(0), new MikeStrategy(1), new ThomasStrategy(2), new ThomasStrategy(3)};
+    vector<Strategy*> strats = {new MikeStrategy(0), new JippeStrategy(1), new ThomasStrategy(2), new ThomasStrategy(3)};
     
     vector<int> wins(max_players);
     vector<int> playerWins(max_players);
