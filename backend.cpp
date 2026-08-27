@@ -46,7 +46,8 @@ enum MoveType {
 	MoveOnBoard,
 	AddToBoard,
 	ReturnToBase,
-	MoveInBase
+	MoveInBase,
+	NoMove
 };
 
 class Move {
@@ -77,12 +78,10 @@ public:
 	Player activePlayer;
 	string description = "always-0";
 
-    public:
 	virtual int getMoveIndex(const GameState &gamestate, const vector<Move> &move) {
         return -1;
     }
 
-    public:
 	void setActivePlayer(Player player) {
 		activePlayer = player;
 	}
@@ -117,6 +116,10 @@ public:
 
 	void executeMove(const Move &move) {
 		switch (move.type) {
+			case NoMove: {
+				// ...What did you expect
+				break;
+			}
 			case AddToBoard: {
 				playerPawnsInStock[move.executingPlayer]--;
 
@@ -153,11 +156,15 @@ public:
 		if (activePlayer == None) return {};
 		vector<Move> moves;
 
+		bool noMoveAllowed = false;
+
 		// Add new pawn to board
-		if (thrownNumber == dice_sides && playerPawnsInStock[activePlayer] > 0 && boardState[startIndex(activePlayer)] != activePlayer) {
+		if (thrownNumber == dice_sides && playerPawnsInStock[activePlayer] > 0) {
 			moves.eb(AddToBoard, activePlayer, boardState[startIndex(activePlayer)], startIndex(activePlayer), -1, -1, -1);
+			noMoveAllowed |= boardState[startIndex(activePlayer)] == activePlayer;
 		}
 
+		vector<Move> normalMoves{};
 		// Check all pawns on board
 		for (int i = 0; i < num_spaces; i++) {
 			if (boardState[i] != activePlayer) continue;
@@ -168,7 +175,7 @@ public:
 			if (move.first != -1) destroyedPlayer = boardState[move.first];
 			if (destroyedPlayer == activePlayer) continue;
 
-			moves.eb(
+			normalMoves.eb(
 				move.first != -1 ? MoveOnBoard : ReturnToBase,
 				activePlayer,
 				destroyedPlayer,
@@ -178,7 +185,12 @@ public:
 				-1
 			);
 		}
-        
+
+		bool allNormalMovesHitOwnPawn = !normalMoves.empty();
+		for (auto m : normalMoves) allNormalMovesHitOwnPawn &= m.destroysPawn == activePlayer;
+		noMoveAllowed |= allNormalMovesHitOwnPawn;
+
+		bool noMovesExceptBaseMoves = moves.empty();
 		// Check home base moves
 		for (int i = 0; i < num_pawns; i++) {
 			if (!homeBaseFilled[activePlayer][i]) continue;
@@ -188,7 +200,12 @@ public:
 
 			moves.eb(MoveInBase, activePlayer, None, -1, newHomeBaseIndex, -1, i);
 		}
-        
+		noMoveAllowed |= noMovesExceptBaseMoves && !moves.empty();
+
+		if (noMoveAllowed) {
+			moves.eb(NoMove, activePlayer, None, -1, -1, -1, -1);
+		}
+
 		return moves;
 	}
 
