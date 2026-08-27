@@ -1,5 +1,6 @@
 
 #include <bits/stdc++.h>
+
 class GameState;
 class Strategy;
 using namespace std;

@@ -52,13 +52,23 @@ signed main() {
     vector<int> playerWins(4);
     int numberOfGames, totalTurns = 0;
     cin >> numberOfGames;
+
+	ofstream resFile;
+	resFile.open("res.csv");
+
+	resFile << "Turns,PlayerWin,StratWin" << endl;
 	for (int gameIndex = 0; gameIndex < numberOfGames; gameIndex++) {
         shuffle(strats.begin(), strats.end(), gen);
         pair<int, int> result = run(strats);
         wins[strats[result.first]->strategyIndex]++;
         playerWins[result.first]++;
         totalTurns += result.second;
+
+		resFile << result.second << "," << result.first <<  "," << strats[result.first]->strategyIndex << endl;
     }
+
+	resFile.close();
+
     cout << "wins: ";
     for (int i = 0; i < 4; ++i) cout << wins[i] << " ";
     cout << endl << "turns: " << fixed << setprecision(8) << (ld) totalTurns / numberOfGames << endl;
