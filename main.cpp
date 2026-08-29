@@ -5,6 +5,7 @@
 #include "./strategy_mike.cpp"
 #include "./strategy_jippe_plus_plus.cpp"
 #include "./strategy_kill_mike.cpp"
+#include "./strategy_verwoerd.cpp"
 #include "./strategy_felix.cpp"
 
 const bool printGame = false;
