@@ -3,6 +3,9 @@
 #include "./strategy_thomas.cpp"
 #include "./strategy_jippe.cpp"
 #include "./strategy_mike.cpp"
+#include "./strategy_jippe_plus_plus.cpp"
+#include "./strategy_kill_mike.cpp"
+#include "./strategy_felix.cpp"
 
 const bool printGame = false;
 
@@ -49,8 +52,7 @@ const bool outputToCsv = false;
 const string csvSeparator = ",";
 
 signed main() {
-    vector<Strategy*> strats = {new MikeStrategy(0), new JippeStrategy(1), new ThomasStrategy(2), new ThomasStrategy(3)};
-    
+    vector<Strategy*> strats = { new JippeStrategy(0), new KillMikeStrategy(1,0), new KillMikeStrategy(2, 0), new FelixStrategy(3)};
     vector<int> wins(max_players);
     vector<int> playerWins(max_players);
     int numberOfGames, totalTurns = 0;
@@ -62,7 +64,7 @@ signed main() {
         resFile << "Turns" << csvSeparator << "PlayerWin" << csvSeparator << "StratWin" << endl;
     }
     for (int gameIndex = 0; gameIndex < numberOfGames; gameIndex++) {
-        shuffle(strats.begin(), strats.end(), gen);
+       // shuffle(strats.begin(), strats.end(), gen);
         pair<int, int> result = run(strats);
         wins[strats[result.first]->strategyIndex]++;
         playerWins[result.first]++;
